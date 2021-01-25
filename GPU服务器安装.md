@@ -1,10 +1,14 @@
+因为服务器可能要重装，所以在此记录一下安装后配置环境的命令。命令不需要完全自动化，所以本文不是一个`.sh`脚本。
 
+设置root密码
 ```bash
-# set root password
+sudo -i
+passwd
+```
 
 
+安装GPU驱动
+```bash
 sudo apt update
 sudo apt upgrade
 ```
-
-安装GPU驱动
