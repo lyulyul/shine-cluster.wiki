@@ -11,4 +11,12 @@ passwd
 ```bash
 sudo apt update
 sudo apt upgrade
+sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，后改为，改成450
 ```
+ 
+
+内网穿透服务
+- Double SSH
+- frp 反向代理
+
+
