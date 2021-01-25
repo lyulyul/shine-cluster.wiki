@@ -16,7 +16,7 @@ lspci | grep -i nvidia
 ```bash
 sudo apt update
 sudo apt upgrade
-sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，后改为，改成450
+sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，后改为450。
 ```
 
 文件服务（同步）
