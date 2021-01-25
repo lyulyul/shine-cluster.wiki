@@ -6,7 +6,7 @@ sudo -i
 passwd
 ```
 
-显示pci总线设备信息
+显示pci总线设备（显卡）信息
 ```bash
 lspci | grep -i nvidia
 ```
