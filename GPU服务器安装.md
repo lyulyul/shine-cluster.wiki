@@ -19,6 +19,9 @@ sudo apt upgrade
 sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，后改为450。
 ```
 
+软RAID
+- 设置 raid10
+
 文件服务（同步）
 - scp命令
 - NFS
@@ -26,7 +29,8 @@ sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，�
 - [syncthing](https://syncthing.net/)
 
 虚拟机/沙盒
-- docker ce && nvidia-docker2
+- docker ce
+- nvidia-docker2 （在docker中使用显卡的插件）
 
 内网穿透服务
 - Double SSH
