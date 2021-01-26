@@ -14,7 +14,8 @@ sudo vim /etc/apt/preferences.d/block-gui
 ```
 输入以下内容
 ```
-Package: gnome-desktop3-data
+Explanation: disallow gnome packages, which mainly are GUI ones.
+Package: gnome*
 Pin: release *
 Pin-Priority: -1
 ```
