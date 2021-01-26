@@ -27,6 +27,10 @@ $ sudo systemctl get-default
 graphical.target
 $ sudo systemctl isolate multi-user.target #立即运行multi-user.target，禁用其他target
 $ sudo systemctl set-default multi-user.target #开机启动至multi-user.target
+# 确保开机进入CLI
+$ sudo reboot
+$ sudo systemctl get-default
+multi-user.target
 ```
 
 
