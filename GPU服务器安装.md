@@ -8,11 +8,17 @@ passwd
 
 修改hostname
 
-显示pci总线设备（显卡）信息
+禁止GUI
 ```bash
-lspci | grep -i nvidia
+sudo vim /etc/apt/preferences.d/block-gui
 ```
-
+输入以下内容
+```
+Package: gnome-desktop3-data
+Pin: release *
+Pin-Priority: -1
+```
+ref: https://askubuntu.com/a/76075/703866
 
 安装GPU驱动
 ```bash
@@ -21,6 +27,15 @@ sudo apt upgrade
 sudo ubuntu-drivers autoinstall
 sudo reboot
 ```
+
+
+
+显示pci总线设备（显卡）信息
+```bash
+lspci | grep -i nvidia
+```
+
+
 
 软RAID
 - 设置 raid10
