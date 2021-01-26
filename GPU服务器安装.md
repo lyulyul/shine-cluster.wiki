@@ -18,7 +18,8 @@ lspci | grep -i nvidia
 ```bash
 sudo apt update
 sudo apt upgrade
-sudo ubuntu-drivers autoinstall # 自动安装的驱动是最新的460版本，后改为450。
+sudo ubuntu-drivers autoinstall
+sudo reboot
 ```
 
 软RAID
