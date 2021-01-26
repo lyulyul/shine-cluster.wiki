@@ -40,7 +40,15 @@ sudo apt update
 sudo apt upgrade
 sudo ubuntu-drivers autoinstall
 sudo reboot
+
+# check https://www.anaconda.com/products/individual
+wget https://repo.anaconda.com/archive/Anaconda3-2020.11-Linux-x86_64.sh
+chmod +x Anaconda3-2020.11-Linux-x86_64.sh
+./Anaconda3-2020.11-Linux-x86_64.sh
+# 设置路径为 /opt/anaconda3
+source /opt/anaconda3/bin/active
 ```
+
 
 
 
