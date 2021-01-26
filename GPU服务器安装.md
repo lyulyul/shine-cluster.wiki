@@ -21,6 +21,15 @@ Pin-Priority: -1
 ```
 ref: https://askubuntu.com/a/76075/703866
 
+# 检查启动模式
+```bash
+$ sudo systemctl get-default
+graphical.target
+$ sudo systemctl isolate multi-user.target #立即运行multi-user.target，禁用其他target
+$ sudo systemctl set-default multi-user.target #开机启动至multi-user.target
+```
+
+
 安装GPU驱动
 ```bash
 sudo apt update
@@ -28,6 +37,7 @@ sudo apt upgrade
 sudo ubuntu-drivers autoinstall
 sudo reboot
 ```
+
 
 
 
