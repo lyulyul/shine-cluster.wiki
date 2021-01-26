@@ -51,6 +51,12 @@ lspci | grep -i nvidia
 ```
 
 
+添加用户
+```bash
+sudo adduser qiqig
+sudo usermod -aG sudo qiqig
+```
+
 
 软RAID
 - 设置 raid10
