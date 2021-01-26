@@ -34,7 +34,7 @@ multi-user.target
 ```
 
 
-安装GPU驱动
+# 安装GPU驱动
 ```bash
 sudo apt update
 sudo apt upgrade
@@ -45,10 +45,16 @@ sudo reboot
 wget https://repo.anaconda.com/archive/Anaconda3-2020.11-Linux-x86_64.sh
 chmod +x Anaconda3-2020.11-Linux-x86_64.sh
 ./Anaconda3-2020.11-Linux-x86_64.sh
-# 设置按照路径为 /opt/anaconda3
+# 设置安装路径为 /opt/anaconda3
 source /opt/anaconda3/bin/activate
 ```
 
+测试GPU
+```
+conda create --yes -n tf python=3.7
+conda activate tf
+conda install --yes -c anaconda tensorflow-gpu
+```
 
 
 
