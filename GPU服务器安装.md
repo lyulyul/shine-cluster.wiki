@@ -165,7 +165,7 @@ conda remove --name your_env_name  package_name
 # 需要注意 python, torch/torchvision, tensorflow, cuda 等版本依赖关系
 conda install pytorch torchvision tensorflow-gpu cudatoolkit -c pytorch
 ```
-- 环境变量管理
+远程编码
 - VSCode https://code.visualstudio.com/docs/remote/ssh
 - PyCharm https://www.jetbrains.com/help/pycharm/creating-a-remote-server-configuration.html#config
 
