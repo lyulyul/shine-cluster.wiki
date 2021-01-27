@@ -98,9 +98,10 @@ https://phoenixnap.com/kb/install-hadoop-ubuntu
 显示pci总线设备（显卡）信息
 ```bash
 lspci | grep -i nvidia
-[!nvidia-smi](https://developer.download.nvidia.com/compute/DCGM/docs/nvidia-smi-367.38.pdf)
 ```
 
+NVIDIA显卡信息管理接口
+[nvidia-smi](https://developer.download.nvidia.com/compute/DCGM/docs/nvidia-smi-367.38.pdf)
 
 添加用户
 ```bash
