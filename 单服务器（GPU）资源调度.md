@@ -6,3 +6,14 @@
 
 # Hadoop
 虽然YARN善于资源调度，但Hadoop疑似要求程序被写成map-reduce范式，不满足要求1。[ref](https://stackoverflow.com/questions/60071346/is-it-possible-to-run-any-application-or-program-with-hadoop-yarn/60071509?noredirect=1#comment116530209_60071509)
+
+# Slurm
+```bash
+sudo apt install slurm-wlm  slurm-wlm-doc
+```
+
+Make sure cgroups works.
+```bash
+sudo apt install cgroup-tools
+```
+then follow https://zhuanlan.zhihu.com/p/81668069
