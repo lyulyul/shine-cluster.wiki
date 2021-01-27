@@ -132,7 +132,7 @@ groups username # 查看username所在的用户组
 
 内网穿透服务
 - Double SSH
-- frp 反向代理
+- frp 反向代理 https://github.com/fatedier/frp
 
 运行环境搭建与远程编码
 - Conda 安装
