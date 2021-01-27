@@ -24,3 +24,11 @@ Make sure cgroups works.
 sudo apt install cgroup-tools
 ```
 then follow https://zhuanlan.zhihu.com/p/81668069
+
+
+```
+sudo -u slurm /usr/sbin/slurmctld
+sudo munged --force
+sudo slurmd
+``` 
+https://github.com/Azure/azure-quickstart-templates/issues/1796#issuecomment-224030950
