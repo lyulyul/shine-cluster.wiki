@@ -33,6 +33,8 @@ $ sudo systemctl get-default
 multi-user.target
 ```
 
+```
+sudo apt install htop
 
 # 安装GPU驱动
 ```bash
