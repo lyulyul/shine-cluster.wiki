@@ -108,6 +108,7 @@ NVIDIA显卡信息管理接口
 sudo adduser qiqig
 sudo usermod -aG sudo qiqig
 sudo passwd qiqig
+su qiqig
 ```
 
 查看用户所在组
