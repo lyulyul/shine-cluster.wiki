@@ -11,7 +11,7 @@ follow https://phoenixnap.com/kb/install-hadoop-ubuntu
 
 /opt is a directory for installing unbundled packages
 
-# determined
+# [determined](https://github.com/determined-ai/determined)
 已安装
 
 # Slurm
