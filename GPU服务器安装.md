@@ -137,13 +137,15 @@ groups username # 查看username所在的用户组
 远程编码
 - Conda 安装
 - Conda 常用命令
- - conda list
- - conda env list or conda info -e
- - conda create -n your_env_name python=X.X(3.7)
- - source activate your_env_name 
- - conda install -n your_env_name [package]
- - conda remove -n your_env_name(虚拟环境名称) --all
- - conda remove --name your_env_name  package_name
+```bash
+conda list
+conda env list or conda info -e
+conda create -n your_env_name python=X.X(3.7)
+source activate your_env_name 
+conda install -n your_env_name [package]
+conda remove -n your_env_name(虚拟环境名称) --all
+conda remove --name your_env_name  package_name
+```
 - 环境变量管理
 - VSCode
 - PyCharm
