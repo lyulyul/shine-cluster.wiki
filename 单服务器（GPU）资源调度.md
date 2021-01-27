@@ -11,6 +11,9 @@ follow https://phoenixnap.com/kb/install-hadoop-ubuntu
 
 /opt is a directory for installing unbundled packages
 
+# determined
+已安装
+
 # Slurm
 ```bash
 sudo apt install slurm-wlm  slurm-wlm-doc
