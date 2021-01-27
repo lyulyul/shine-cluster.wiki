@@ -162,6 +162,7 @@ conda remove --name your_env_name  package_name
 ```
 - 配置深度学习环境
 ```bash
+# 需要注意 python, torch/torchvision, tensorflow, cuda 等版本依赖关系
 conda install pytorch torchvision tensorflow-gpu cudatoolkit -c pytorch
 ```
 - 环境变量管理
