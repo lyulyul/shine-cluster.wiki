@@ -119,6 +119,10 @@ groups username # 查看username所在的用户组
 软RAID
 - 设置 raid10
 
+SSH工具：
+- putty https://www.putty.org/
+- FinalShell https://www.hostbuf.com/
+
 文件服务（同步）
 - scp命令
 - NFS
