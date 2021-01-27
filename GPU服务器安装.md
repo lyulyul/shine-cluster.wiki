@@ -157,6 +157,10 @@ conda install -n your_env_name [package]
 conda remove -n your_env_name(虚拟环境名称) --all
 conda remove --name your_env_name  package_name
 ```
+- 配置深度学习环境
+```bash
+conda install pytorch torchvision tensorflow-gpu cudatoolkit -c pytorch
+```
 - 环境变量管理
 - VSCode
 - PyCharm
