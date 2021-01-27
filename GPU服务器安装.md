@@ -134,7 +134,7 @@ groups username # 查看username所在的用户组
 - Double SSH
 - frp 反向代理
 
-远程编码
+运行环境搭建与远程编码
 - Conda 安装
 ```bash
 
@@ -162,6 +162,6 @@ conda remove --name your_env_name  package_name
 conda install pytorch torchvision tensorflow-gpu cudatoolkit -c pytorch
 ```
 - 环境变量管理
-- VSCode
-- PyCharm
+- VSCode https://code.visualstudio.com/docs/remote/ssh
+- PyCharm https://www.jetbrains.com/help/pycharm/creating-a-remote-server-configuration.html#config
 
