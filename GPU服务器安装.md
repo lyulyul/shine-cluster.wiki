@@ -105,6 +105,7 @@ lspci | grep -i nvidia
 ```bash
 sudo adduser qiqig
 sudo usermod -aG sudo qiqig
+sudo passwd qiqig
 ```
 
 查看用户所在组
