@@ -136,6 +136,17 @@ groups username # 查看username所在的用户组
 
 远程编码
 - Conda 安装
+```bash
+
+sudo apt update --yes
+sudo apt upgrade --yes
+
+wget https://repo.continuum.io/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh
+bash ~/miniconda.sh -b -p ~/miniconda 
+rm ~/miniconda.sh
+
+export PATH=~/miniconda/bin:$PATH
+```
 - Conda 常用命令
 ```bash
 conda list
