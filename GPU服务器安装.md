@@ -128,6 +128,7 @@ SSH工具：
 - NFS
 - FTP
 - [syncthing](https://syncthing.net/)
+- 使用FianlShell工具附带的文件传输功能
 
 虚拟机/沙盒
 - docker ce
@@ -154,10 +155,10 @@ export PATH=~/miniconda/bin:$PATH
 ```bash
 conda list
 conda env list or conda info -e
-conda create -n your_env_name python=X.X(3.7)
+conda create -n your_env_name(虚拟环境名称) python=X.X(如3.7)
 source activate your_env_name 
 conda install -n your_env_name [package]
-conda remove -n your_env_name(虚拟环境名称) --all
+conda remove -n your_env_name --all
 conda remove --name your_env_name  package_name
 ```
 - 配置深度学习环境
