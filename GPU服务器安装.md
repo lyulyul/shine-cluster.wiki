@@ -91,17 +91,6 @@ python tf-GPU-test.py
 ```
 注：`TF_CPP_MIN_LOG_LEVEL=2 python tf-GPU-test.py`为simple command，按照[The Open Group Base Specifications Issue 7, 2018 edition](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_01) “It is unspecified:... Whether or not the variables gain the export attribute during the execution of the function”。但是按照[Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html#Environment) “The environment for any simple command or function may be augmented temporarily by prefixing it with parameter assignments, as described in Shell Parameters. These assignment statements affect only the environment seen by that command.” 所以把TF_CPP_MIN_LOG_LEVEL和python写在同一行就不用加export。
 
-
-
-
-显示pci总线设备（显卡）信息
-```bash
-lspci | grep -i nvidia
-```
-
-NVIDIA显卡信息管理接口
-[nvidia-smi](https://developer.download.nvidia.com/compute/DCGM/docs/nvidia-smi-367.38.pdf)
-
 添加用户
 ```bash
 sudo adduser qiqig
