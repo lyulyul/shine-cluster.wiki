@@ -98,6 +98,7 @@ python tf-GPU-test.py
 
 暂时不需要用技术手段限制用户必须使用slurm。
 
+安装GPU资源调度请参见[[单服务器（GPU）资源调度]]。
 
 查看用户所在组
 ```bash
