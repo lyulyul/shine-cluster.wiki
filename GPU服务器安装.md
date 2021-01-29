@@ -7,6 +7,10 @@ sudo -i
 passwd
 ```
 
+```bash
+sudo timedatectl set-timezone Asia/Macau
+```
+
 修改hostname
 
 禁止GUI
