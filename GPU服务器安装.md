@@ -43,7 +43,7 @@ multi-user.target
 sudo update-grub
 sudo apt update
 sudo apt upgrade
-sudo apt install htop
+sudo apt install -y htop p7zip-full
 
 # 安装GPU驱动
 sudo ubuntu-drivers autoinstall
