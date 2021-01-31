@@ -6,3 +6,7 @@ sudo apt-get install libapache2-mod-svn
 ```
 
 https://www.atlantic.net/vps-hosting/how-to-install-apache-subversion-on-ubuntu-18-04/
+
+```
+sudo ln -s ~/mpi-servers/svn-git.conf /etc/apache2/sites-available/svn-git.conf
+```
