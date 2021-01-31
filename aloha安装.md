@@ -12,3 +12,5 @@ sudo ln -s ~/mpi-servers/svn-git.conf /etc/apache2/sites-available/svn-git.conf
 ```
 
 https://dev.to/mohammadaltaleb/serving-a-git-repository-over-http-35ff
+
+https://linuxhint.com/git_server_http_ubuntu/
