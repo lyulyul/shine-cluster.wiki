@@ -117,3 +117,6 @@ sudo apt-get install net-tools
 内网穿透服务
 - Double SSH （首选）
 - frp 反向代理 https://github.com/fatedier/frp
+
+TODO：配置NFS
+refer to https://www.tecmint.com/install-nfs-server-on-ubuntu/
