@@ -109,6 +109,10 @@ groups username # 查看username所在的用户组
 软RAID
 - 设置 raid10
 
+安装net-tools
+```bash
+sudo apt-get install net-tools
+```
 
 内网穿透服务
 - Double SSH （首选）
