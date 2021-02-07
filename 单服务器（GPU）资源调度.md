@@ -40,6 +40,10 @@ slurm允许在多个节点运行同一份程序，如`srun -N2 hostname`就是�
 ```bash
 srun --gres=gpu:4 python tf-GPU-test.py
 ```
+对于cpu资源的限定：
+-n, --ntasks=[n] # 指定运行的任务数量，默认每个任务分配一个cpu
+-c, –cpus-per-task=[n] # 指定每个任务分配n个cpu，默认1个
+
 
 # [Kubernetes](https://kubernetes.io/)
 Kubernetes是容器化的解决方法，依赖[docker](https://www.docker.com/)。根据先前调查，没有人在用docker。
