@@ -39,6 +39,9 @@ slurm允许在多个节点运行同一份程序，如`srun -N2 hostname`就是�
 运行tf-GPU-test.py并要求4个GPU。
 ```bash
 srun --gres=gpu:4 python tf-GPU-test.py
+
+# 显示所有作业
+scontrol show job
 ```
 
 # [Kubernetes](https://kubernetes.io/)
