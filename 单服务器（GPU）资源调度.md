@@ -42,6 +42,10 @@ srun --gres=gpu:4 python tf-GPU-test.py
 
 # 显示所有作业
 scontrol show job
+
+# 默认情况下slurm只分配1个CPU。虽然程序能探测到真实CPU数量，但无法使用。
+# 你需要用-c4（或者--cpus-per-task=4），或者--cpus-per-gpu=?，
+srun -c4 --gres=gpu:4 python tf-GPU-test.py
 ```
 
 # [Kubernetes](https://kubernetes.io/)
