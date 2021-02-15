@@ -83,6 +83,9 @@ if __name__ == '__main__':
         time.sleep(1)
         print(str, flush=True)
 ```
+你如果用vim编辑，vim会提示上述代码写错的地方，如图。
+
+![](https://user-images.githubusercontent.com/614159/107931085-ca146f80-6fb6-11eb-8d6a-ef6184d81054.png)
 
 先证明该程序可以正常运行：
 ```
@@ -103,7 +106,7 @@ $ sbatch test-long-term.py
 Submitted batch job 366
 ```
 
-在另一个窗口运行`watch -n 1 squeue`，发现job 366运行一分多钟后便退出了，与期望不符。在当前目录多了366.out文件，里面有
+在另一个窗口运行`watch -n 1 squeue`，发现job 366运行一分多钟后便退出了，与期望不符。当前目录多出了366.out文件，里面有
 
 ```
 start
@@ -116,6 +119,9 @@ Signal handler called with signal 15
 ```
 
 仔细查看test-long-term.py，原来里面限制了运行时长为1分钟，时间到了之后slurm就发出了TERM信号，test-long-term.py收到信号后做了一些收尾工作。
+
+**小结**
+本次演练展示了用sbatch提交python作业的方法。sbatch可以提交任何编程语言的作业，如python、bash、可执行文件等。如果不想要`#SBATCH`指令污染python源代码，可以把它们写在bash文件中，bash文件里再运行python。
 
 
 # Hadoop
