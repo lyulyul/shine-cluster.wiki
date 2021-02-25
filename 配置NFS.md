@@ -13,3 +13,10 @@ https://unix.stackexchange.com/a/464950/77141
 
 
 https://www.freeipa.org/page/Main_Page
+
+run `sudo visudo`, add the following
+```
+# admin on aha will use ssh to access this node and create user
+# NOPASSWD makes this process automatable
+%sudo ALL=(ALL) NOPASSWD: /usr/sbin/adduser
+```
