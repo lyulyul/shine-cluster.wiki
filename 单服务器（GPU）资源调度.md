@@ -25,6 +25,8 @@ https://github.com/Azure/azure-quickstart-templates/issues/1796#issuecomment-224
 
 ```
 sudo ufw allow 6817
+sudo ufw allow from 172.25.9.11
+# 或者可以设 SrunPortRange https://slurm.schedmd.com/slurm.conf.html#OPT_SrunPortRange
 ```
 
 slurm允许在多个节点运行同一份程序，如`srun -N2 hostname`就是要求hostname这个程序在两个节点运行。目前我们只有一台计算引擎，这样的做法只能令上述job陷入无限等待。如果有多台计算引擎，在多个节点运行同一份程序的好处是无法在单机容纳的程序可以利用多台服务器的资源，并且用[Message Passing Interface](https://en.wikipedia.org/wiki/Open_MPI)实现节点间通信。比如，一个程序需要1000G内容1000CPU，计算集群有10个200G内存200个CPU的计算引擎，单台机器无法完成上述计算任务，那么该程序势必要分成5分在5台计算引擎上运行，单份程序内存限制为200G以下，用MPI实现通信。
