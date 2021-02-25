@@ -5,4 +5,11 @@
 aha:/home/share /home/share nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
 
 
+修复uid、gid（ID mapping）
+
+https://unix.stackexchange.com/a/464950/77141
+
+但是要求aha和eureka上的账户名相同。
+
+
 https://www.freeipa.org/page/Main_Page
