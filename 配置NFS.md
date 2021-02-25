@@ -20,3 +20,5 @@ run `sudo visudo`, add the following
 # NOPASSWD makes this process automatable
 %sudo ALL=(ALL) NOPASSWD: /usr/sbin/adduser
 ```
+
+https://toroid.org/sudoers-syntax
