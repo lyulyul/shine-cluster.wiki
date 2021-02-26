@@ -22,3 +22,9 @@ run `sudo visudo`, add the following
 ```
 
 https://toroid.org/sudoers-syntax
+
+
+```
+sudo mkdir /home/shared
+sudo chmod 755 /home/shared
+```
