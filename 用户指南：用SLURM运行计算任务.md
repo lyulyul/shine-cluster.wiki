@@ -16,8 +16,14 @@ eureka
 # 配置运行环境
 我们在aha登录，但在eureka执行程序，aha的环境不会自动复制到eureka。当提交计算任务时，我们可能需要配置运行环境。
 
+```
+# 开启交互性bash
+ashlyn@aha:~$ srun --pty bash -i
+# 确保已经登陆到eureka
+ashlyn@eureka:~$ hostname
+eureka
 
-
+```
 
 
 
