@@ -55,6 +55,7 @@ chmod +x Anaconda3-2020.11-Linux-x86_64.sh
 ./Anaconda3-2020.11-Linux-x86_64.sh
 # 设置安装路径为 /opt/anaconda3
 source /opt/anaconda3/bin/activate
+# 添加 source /opt/anaconda3/bin/activate 到 /etc/skel/.bashrc
 ```
 
 测试GPU（tensorflow）
