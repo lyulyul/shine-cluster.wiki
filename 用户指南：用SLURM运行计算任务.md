@@ -54,6 +54,12 @@ eureka
 ```
 注意命令提示符上的`(base)`，conda自动启动了。如果不想要conda自动启动，请编辑`~/.bashrc`。注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
 
+下面在计算节点上配置`tf`虚拟环境。
+```bash
+conda create --name tf python=3.7
+conda activate tf
+conda install --yes -c anaconda tensorflow-gpu
+```
 
 
 slurm允许在多个节点运行同一份程序，如`srun -N2 hostname`就是要求hostname这个程序在两个节点运行。目前我们只有一台计算引擎，这样的做法只能令上述job陷入无限等待。如果有多台计算引擎，在多个节点运行同一份程序的好处是无法在单机容纳的程序可以利用多台服务器的资源，并且用[Message Passing Interface](https://en.wikipedia.org/wiki/Open_MPI)实现节点间通信。比如，一个程序需要1000G内容1000CPU，计算集群有10个200G内存200个CPU的计算引擎，单台机器无法完成上述计算任务，那么该程序势必要分成5分在5台计算引擎上运行，单份程序内存限制为200G以下，用MPI实现通信。
