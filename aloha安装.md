@@ -1,4 +1,6 @@
 ```bash
+sudo groupadd wheel
+sudo chown :wheel /usr/bin/su
 sudo chmod 4754 /usr/bin/su
 ```
 
