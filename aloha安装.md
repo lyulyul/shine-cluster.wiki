@@ -1,3 +1,7 @@
+```bash
+sudo chmod 4754 /usr/bin/su
+```
+
 # 安装Apache Subversion
 
 ```bash
