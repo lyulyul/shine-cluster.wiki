@@ -1,48 +1,20 @@
 ### Note: 因为服务器可能要重装，所以在此记录一下安装后配置环境的命令。命令不需要完全自动化，所以本文不是一个`.sh`脚本。
 ---
 
+请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/公共配置/)
+
 设置root密码
 ```bash
 sudo -i
 passwd
 ```
 
-```bash
-sudo timedatectl set-timezone Asia/Macau
-```
-
 修改hostname
 
-禁止GUI
-```bash
-sudo vim /etc/apt/preferences.d/block-gui
-```
-输入以下内容
-```
-Explanation: disallow gnome packages, which mainly are GUI ones.
-Package: gnome*
-Pin: release *
-Pin-Priority: -1
-```
-ref: https://askubuntu.com/a/76075/703866
 
-# 检查启动模式
-```bash
-$ sudo systemctl get-default
-graphical.target
-$ sudo systemctl isolate multi-user.target #立即运行multi-user.target，禁用其他target
-$ sudo systemctl set-default multi-user.target #开机启动至multi-user.target
-# 确保开机进入CLI
-$ sudo reboot
-$ sudo systemctl get-default
-multi-user.target
-```
 
 # 安装软件
 ```
-sudo update-grub
-sudo apt update
-sudo apt upgrade
 sudo apt install -y htop p7zip-full libpam-pwquality
 
 # 安装GPU驱动

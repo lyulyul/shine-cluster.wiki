@@ -1,8 +1,4 @@
-```bash
-sudo groupadd wheel
-sudo chown :wheel /usr/bin/su
-sudo chmod 4754 /usr/bin/su
-```
+请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/公共配置/)
 
 # 安装Apache Subversion
 
