@@ -162,3 +162,21 @@ Signal handler called with signal 15
 
 **小结**
 本次演练展示了用sbatch提交python作业的方法。sbatch可以提交任何编程语言的作业，如python、bash、可执行文件等。如果不想要`#SBATCH`指令污染python源代码，可以把它们写在bash文件中，bash文件里再运行python。
+
+# 高级用法
+
+进入作业环境
+
+```bash
+# 提交slurm作业后，记住作业id。
+20:26:41 qiqig@aha:~$ sbatch ~/mpi-servers/slurm-examples/job.slurm
+Submitted batch job 483
+# 如果作业进入了running state，则你可以用以下命令进入作业环境
+20:27:08 qiqig@aha:~$ srun --pty --jobid 483 bash -i
+# 这里验证了当前机器为eureka
+20:27:18 qiqig@eureka:~$ hostname
+eureka
+# 你可以使用htop、gpustat、nvidia-smi等所有命令。
+20:27:23 qiqig@eureka:~$ htop
+20:27:27 qiqig@eureka:~$ gpustat
+```
