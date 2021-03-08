@@ -97,8 +97,9 @@ chmod +x test-long-term.py
 # 把输出重定向到文件，%j表示任务编号。其他写法参见 https://slurm.schedmd.com/sbatch.html 之 filename pattern
 #SBATCH --output=%j.out
 
-# 使用1个GPU、1个CPU
+# 使用1个GPU、1个CPU。如果你用GPU，请使用--nice，这是为了谦让CPU程序。
 #SBATCH --gres=gpu:1
+#SBATCH --nice
 #SBATCH --cpus-per-task=1
 
 # 设置此任务的最长运行时间为7小时56分钟。其他写法参见 https://slurm.schedmd.com/sbatch.html
