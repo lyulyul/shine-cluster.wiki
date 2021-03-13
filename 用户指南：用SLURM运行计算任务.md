@@ -23,7 +23,8 @@ eureka
 
 ```bash
 # 开启交互性bash
-ashlyn@aha:~$ srun --pty bash -i
+# 你若没有sinteractive，请检查 https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases
+ashlyn@aha:~$ sinteractive
 # 确保已经登陆到eureka
 (base) ashlyn@eureka:~$ hostname
 eureka
