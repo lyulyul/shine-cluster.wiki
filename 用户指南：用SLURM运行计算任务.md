@@ -82,7 +82,19 @@ scontrol show job
 srun -c4 --gres=gpu:4 python tf-GPU-test.py
 ```
 
-## 运行一个长期（后台）作业
+## 运行一个长期（后台）作业（方法1）
+在~/shared，应该已经有了slurm-examples文件夹。
+
+```
+~/shared/slurm-examples$ ls -l
+total 12K
+-rw-rw-r-- 1 qiqig qiqig   2 2021-03-03 11:55 data.txt
+-rw-rw-r-- 1 qiqig qiqig 625 2021-03-08 11:43 job.slurm
+-rwxrwxr-x 1 qiqig qiqig 641 2021-03-03 11:55 ml.py
+```
+
+
+## 运行一个长期（后台）作业（方法2）
 先创建一个python程序，该程序会运行很长时间
 ```bash
 touch test-long-term.py
