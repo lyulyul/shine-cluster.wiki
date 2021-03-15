@@ -1,4 +1,4 @@
-计算节点总共有10块GPU。目前，由于管理员懒惰，并没有配置用户级别的资源限制。用sbatch提交GPU任务时，请使用[--nice]((https://slurm.schedmd.com/sbatch.html))，参见下面的示例。请不要提交过多任务，阻塞他人。If you have any concerns, let me know。
+计算节点总共有10块GPU。目前，由于管理员懒惰，并没有配置用户级别的资源限制。提交GPU任务时，请使用[--nice]((https://slurm.schedmd.com/sbatch.html))，参见下面的示例。请不要提交过多任务，阻塞他人。If you have any concerns, let me know。
 
 # 基本检测
 
