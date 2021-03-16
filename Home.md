@@ -6,3 +6,6 @@ https://github.com/Lu-MPI/MPI-Server-Note/wiki 是基于零背景知识的用户
 
 
 https://github.com/neurokernel/gpu-cluster-config
+
+
+This wiki is released under the same license as the code.
