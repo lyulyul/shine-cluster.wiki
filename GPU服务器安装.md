@@ -18,6 +18,7 @@ passwd
 sudo apt install -y htop p7zip-full libpam-pwquality
 
 # 安装GPU驱动
+sudo apt install -y ubuntu-drivers-common
 sudo ubuntu-drivers autoinstall
 sudo reboot
 
