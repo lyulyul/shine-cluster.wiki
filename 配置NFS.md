@@ -1,9 +1,8 @@
 基本上按照 https://www.digitalocean.com/community/tutorials/how-to-set-up-an-nfs-mount-on-ubuntu-20-04
 
-/etc/fstab
-
-aha:/home/share /home/share nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0
-
+```
+echo "aha.ipm.edu.mo:/home/share /home/share nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0" | sudo tee -a /etc/fstab
+```
 
 修复uid、gid（ID mapping）
 
