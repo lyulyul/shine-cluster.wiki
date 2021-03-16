@@ -3,7 +3,7 @@
 ```
 sudo apt install -y nfs-common
 sudo mkdir /home/shared
-echo "aha.ipm.edu.mo:/home/share /home/share nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0" | sudo tee -a /etc/fstab
+echo "aha.ipm.edu.mo:/home/shared /home/shared nfs auto,nofail,noatime,nolock,intr,tcp,actimeo=1800 0 0" | sudo tee -a /etc/fstab
 ```
 
 修复uid、gid（ID mapping）
