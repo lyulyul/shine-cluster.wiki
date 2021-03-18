@@ -1,6 +1,3 @@
-### Note: 因为服务器可能要重装，所以在此记录一下安装后配置环境的命令。命令不需要完全自动化，所以本文不是一个`.sh`脚本。
----
-
 请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/公共配置/)
 
 设置root密码
@@ -68,7 +65,6 @@ TF_CPP_MIN_LOG_LEVEL=2 python tf-GPU-test.py
 export TF_CPP_MIN_LOG_LEVEL=2
 python tf-GPU-test.py
 ```
-注：`TF_CPP_MIN_LOG_LEVEL=2 python tf-GPU-test.py`为simple command，按照[The Open Group Base Specifications Issue 7, 2018 edition](https://pubs.opengroup.org/onlinepubs/9699919799/utilities/V3_chap02.html#tag_18_09_01) “It is unspecified:... Whether or not the variables gain the export attribute during the execution of the function”。但是按照[Bash Reference Manual](https://www.gnu.org/software/bash/manual/bash.html#Environment) “The environment for any simple command or function may be augmented temporarily by prefixing it with parameter assignments, as described in Shell Parameters. These assignment statements affect only the environment seen by that command.” 所以把TF_CPP_MIN_LOG_LEVEL和python写在同一行就不用加export。
 
 暂时不需要用技术手段限制用户必须使用slurm。
 
@@ -83,10 +79,6 @@ groups username # 查看username所在的用户组
 软RAID
 - 设置 raid10
 
-安装net-tools
-```bash
-sudo apt-get install net-tools
-```
 
 内网穿透服务
 - Double SSH （首选）
