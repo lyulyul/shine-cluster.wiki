@@ -10,4 +10,4 @@ Google：Use Linux Graphical Softwares on Windows via X11 Forwarding
 Additional parameters里输入`-dpi 108`。这是窗口缩放系数，可以根据自己的视力调整。
 
 # Linux
-Google：Use Linux Graphical Softwares on Linux via X11 Forwarding
+Google：[run GUI program over ssh on Linux](https://www.google.com/search?q=run+GUI+program+over+ssh+on+Linux)
