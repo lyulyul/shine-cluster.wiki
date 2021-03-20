@@ -28,35 +28,6 @@ ashlyn@aha:~$ sinteractive
 # 确保已经登陆到eureka
 (base) ashlyn@eureka:~$ hostname
 eureka
-(base) ashlyn@eureka:~$ conda info
-
-     active environment : base
-    active env location : /opt/anaconda3
-            shell level : 1
-       user config file : /home/ashlyn/.condarc
- populated config files : /home/ashlyn/.condarc
-          conda version : 4.9.2
-    conda-build version : 3.20.5
-         python version : 3.8.5.final.0
-       virtual packages : __cuda=11.2=0
-                          __glibc=2.31=0
-                          __unix=0=0
-                          __archspec=1=x86_64
-       base environment : /opt/anaconda3  (read only)
-           channel URLs : https://repo.anaconda.com/pkgs/main/linux-64
-                          https://repo.anaconda.com/pkgs/main/noarch
-                          https://repo.anaconda.com/pkgs/r/linux-64
-                          https://repo.anaconda.com/pkgs/r/noarch
-          package cache : /home/ashlyn/shared/.conda/pkgs
-                          /opt/anaconda3/pkgs
-       envs directories : /home/ashlyn/shared/.conda/envs
-                          /opt/anaconda3/envs
-                          /home/ashlyn/.conda/envs
-               platform : linux-64
-             user-agent : conda/4.9.2 requests/2.24.0 CPython/3.8.5 Linux/5.4.0-66-generic ub
-                UID:GID : 5001:5000
-             netrc file : None
-           offline mode : False
 ```
 注意命令提示符上的`(base)`，conda自动启动了。如果不想要conda自动启动，请编辑`~/.bashrc`。注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
 
