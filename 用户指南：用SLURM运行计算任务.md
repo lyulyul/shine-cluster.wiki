@@ -53,19 +53,10 @@ scontrol show job
 srun -c4 --gres=gpu:4 python tf-GPU-test.py
 ```
 
-## 运行一个长期（后台）作业（方法1）
-在~/shared，应该已经有了slurm-examples文件夹。
+# 运行一个长期后台作业
+有两种方法编写一个后台作业。法1将后台作业指令与Python代码混合在一起，可能污染了Python的纯洁性。法2将后台作业指令与Bash代码混合在一起，因为我们不那么熟悉Bash，所以可能看起来还好。
 
-```
-~/shared/slurm-examples$ ls -l
-total 12K
--rw-rw-r-- 1 qiqig qiqig   2 2021-03-03 11:55 data.txt
--rw-rw-r-- 1 qiqig qiqig 625 2021-03-08 11:43 job.slurm
--rwxrwxr-x 1 qiqig qiqig 641 2021-03-03 11:55 ml.py
-```
-
-
-## 运行一个长期（后台）作业（方法2）
+## 法1
 先创建一个python程序，该程序会运行很长时间
 ```bash
 # what is `!#:1`? See https://unix.stackexchange.com/q/236382/77141
@@ -151,8 +142,23 @@ Signal handler called with signal 15
 
 仔细查看test-long-term.py，原来里面限制了运行时长为1分钟，时间到了之后slurm就发出了TERM信号，test-long-term.py收到信号后做了一些收尾工作。
 
+## 法2
+在~/shared，应该已经有了slurm-examples文件夹。
+
+```
+~/shared/slurm-examples$ ls -l
+total 12K
+-rw-rw-r-- 1 qiqig qiqig   2 2021-03-03 11:55 data.txt
+-rw-rw-r-- 1 qiqig qiqig 625 2021-03-08 11:43 job.slurm
+-rwxrwxr-x 1 qiqig qiqig 641 2021-03-03 11:55 ml.py
+```
+
+**若你要运行Tensorflow程序，必须有一个名叫tf的Conda环境，该环境里必须已经安装Tensorflow。若你要运行Pytorch程序，必须有一个名叫torch的Conda环境，该环境里必须已经安装Pytorch。**
+
+
+
 **小结**
-本次演练展示了用sbatch提交python作业的方法。sbatch可以提交任何编程语言的作业，如python、bash、可执行文件等。如果不想要`#SBATCH`指令污染python源代码，可以把它们写在bash文件中，bash文件里再运行python。
+本次演练展示了用sbatch提交python作业的方法。sbatch可以提交任何编程语言的作业，如python、bash、可执行文件等。
 
 # 高级用法
 
