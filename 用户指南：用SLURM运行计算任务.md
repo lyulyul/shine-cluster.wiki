@@ -94,8 +94,8 @@ total 12K
 ## 运行一个长期（后台）作业（方法2）
 先创建一个python程序，该程序会运行很长时间
 ```bash
-touch test-long-term.py
-chmod +x test-long-term.py
+# what is `!#:1`? See https://unix.stackexchange.com/q/236382/77141
+touch test-long-term.py && chmod +x !#:1
 ```
 用你喜欢的编辑器打开test-long-term.py，贴入以下代码
 ```python
