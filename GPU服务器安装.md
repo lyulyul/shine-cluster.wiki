@@ -1,15 +1,5 @@
 请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/公共配置/)
 
-设置root密码
-```bash
-sudo -i
-passwd
-```
-
-修改hostname
-
-
-
 # 安装软件
 ```
 sudo apt install -y htop p7zip-full libpam-pwquality
