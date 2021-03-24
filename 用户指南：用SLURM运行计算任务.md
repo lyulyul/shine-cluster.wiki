@@ -58,7 +58,7 @@ touch test-long-term.py && chmod +x !#:1
 ```
 用你喜欢的编辑器打开test-long-term.py，贴入以下代码
 ```python
-#! /usr/bin/python3
+#! /usr/bin/env python
 
 # 设置job名称，注意不能有空格
 #SBATCH --job-name=long-term-job-test
