@@ -11,3 +11,6 @@ Additional parameters里输入`-dpi 108`。这是窗口缩放系数，可以根�
 
 # Linux
 Google：[run GUI program over ssh on Linux](https://www.google.com/search?q=run+GUI+program+over+ssh+on+Linux)
+
+# GUI软件
+以下GUI软件在aha上提供
