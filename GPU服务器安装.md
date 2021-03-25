@@ -1,4 +1,4 @@
-请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/公共配置/)
+请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/blob/master/setup.sh)
 
 # 安装软件
 ```
