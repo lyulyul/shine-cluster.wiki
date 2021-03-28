@@ -21,7 +21,7 @@ eureka
 # 配置运行环境
 我们在aha登录，但在eureka执行程序，aha的环境不会自动复制到eureka。当提交计算任务时，我们可能需要配置运行环境。
 
-注：sinteractive默认使用1个CPU、0个GPU。sinteractive-g默认使用1个CPU、1个GPU。若要使用更多资源，请参考[.bash_aliases](https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases)和Slurm官方文档。
+注：sinteractive默认使用1个CPU、0个GPU。**sinteractive-g**默认使用1个CPU、1个GPU。若要使用更多资源，请参考[.bash_aliases](https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases)和Slurm官方文档。
 ```bash
 # 先看一下slurm队列情况
 ashlyn@aha:~$ squeueF
