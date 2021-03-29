@@ -64,5 +64,3 @@ groups # 查看当前用户所在的用户组
 groups username # 查看username所在的用户组
 ```
 
-软RAID
-- 设置 raid10
