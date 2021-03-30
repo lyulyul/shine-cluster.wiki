@@ -18,3 +18,6 @@ Google：[run GUI program over ssh on Linux](https://www.google.com/search?q=run
 * pcmanfm
 * gpicview
 * virtualbox (See [虚拟机（实验性）](https://github.com/gqqnbig/mpi-servers/wiki/虚拟机（实验性）))
+
+为了使用高速互联网连接，以下GUI软件在tatooine上提供
+* firefox
