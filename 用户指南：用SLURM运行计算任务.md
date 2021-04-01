@@ -35,12 +35,27 @@ eureka
 ```
 注意命令提示符上的`(base)`，conda自动启动了。如果不想要conda自动启动，请编辑`~/.bashrc`。注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
 
+下面在计算节点上配置pytorch运行环境，并运行。
+
+conda create --yes --name torch python=3.7
+conda activate torch
+conda install -c pytorch pytorch=1.8
+~/shared/slurm-examples/pytorch.py
+
+如果在任何一步，发现cudatoolkit版本为10，就可以提早退出了，因为必然出错。
+
+![putty_e3NMfjAPn6](https://user-images.githubusercontent.com/614159/113274411-40bfbf00-9310-11eb-8ff4-eab22159131e.png)
+
+
 下面在计算节点上配置`tf`虚拟环境。
 ```bash
-conda create --name tf python=3.7
+conda create --yes --name tf python=3.7
 conda activate tf
-conda install --yes -c anaconda tensorflow-gpu
+conda install -c anaconda tensorflow-gpu
 ```
+
+
+
 
 ```bash
 # 显示所有作业
