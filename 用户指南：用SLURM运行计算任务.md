@@ -35,16 +35,46 @@ eureka
 ```
 注意命令提示符上的`(base)`，conda自动启动了。如果不想要conda自动启动，请编辑`~/.bashrc`。注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
 
+## 安装Pytorch
 下面在计算节点上配置pytorch运行环境，并运行。
 
-conda create --yes --name torch python=3.7
+```bash
+conda create --name torch
 conda activate torch
-conda install -c pytorch pytorch=1.8
-~/shared/slurm-examples/pytorch.py
+conda install -c pytorch -c conda-forge pytorch python=3.7
+```
 
 如果在任何一步，发现cudatoolkit版本为10，就可以提早退出了，因为必然出错。
 
 ![putty_e3NMfjAPn6](https://user-images.githubusercontent.com/614159/113274411-40bfbf00-9310-11eb-8ff4-eab22159131e.png)
+
+出错效果如图，发现pytorch.py输出CUDA版本为10，和conda报告的相符。接着程序便卡住了。按ctrl-z可以把它放入后台，等6小时后slurm会结束它。
+
+![putty_HJAnuLyjq0](https://user-images.githubusercontent.com/614159/113274669-867c8780-9310-11eb-80fb-828e8c4f036c.png)
+
+**以下是错误写法：**
+```bash
+conda create --name torch python=3.7
+conda activate torch
+conda install -c pytorch pytorch 
+```
+
+把python版本和pytorch一起指定，使conda更好地确定CUDA版本，不容易装错。
+
+```
+# 如果你没有slurm-examples或没有pytorch.py，或pytorch.py缺少输出，请检查 https://github.com/gqqnbig/mpi-servers/tree/migrate/slurm-examples
+$ cd ~/shared/slurm-examples/
+$ ./pytorch.py
+Python version is 3.7.10 | packaged by conda-forge | (default, Feb 19 2021, 16:07:37)
+[GCC 9.3.0].
+pytorch version is 1.8.1.
+CUDA version is 11.1.
+
+Number of physical GPUs:  1
+tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
+```
+
+## 安装Tensorflow
 
 
 下面在计算节点上配置`tf`虚拟环境。
