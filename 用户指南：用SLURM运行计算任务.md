@@ -7,10 +7,10 @@
 ```bash
 ashlyn@aha:~$ sinfo
 PARTITION AVAIL  TIMELIMIT  NODES  STATE NODELIST
-speedy*      up    6:00:00      1    idle eureka
-normal       up 3-00:00:00      1    idle eureka
-# 目前有两个分区, 默认为speedy, 任务运行时间最长为6小时，normal分区的最长运行时间为72小时。
-# 更多时候，你会看到STATE=mix，mix表示eureka节点正在执行任务，且有能力接受更多任务。
+speedy*      up    6:00:00      2   idle eureka,tatooine
+normal       up 4-00:00:00      2   idle eureka,tatooine
+# 目前有两个分区, 默认为speedy, 任务运行时间最长为6小时，normal分区的最长运行时间为4天。
+# 更多时候，你会看到STATE=mix，mix表示该节点正在执行任务，且有能力接受更多任务。
 
 
 ashlyn@aha:~$ srun hostname
