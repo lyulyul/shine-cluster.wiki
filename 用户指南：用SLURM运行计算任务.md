@@ -172,3 +172,5 @@ eureka
 20:27:23 qiqig@eureka:~$ htop
 20:27:27 qiqig@eureka:~$ gpustat
 ```
+
+注意，你无法用srun进入另一个srun启动的任务。
