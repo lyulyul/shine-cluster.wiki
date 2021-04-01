@@ -41,10 +41,9 @@ eureka
 ```bash
 conda create --name torch
 conda activate torch
-conda install -c pytorch -c conda-forge pytorch python=3.7
+conda install -c pytorch -c conda-forge pytorch=1.8 python=3.7
 ```
-
-如果在任何一步，发现cudatoolkit版本为10，就可以提早退出了，因为必然出错。
+你当然也可以指定其他的pytorch和python版本，但如果在安装时，发现cudatoolkit版本为10，就可以提早退出了，因为必然出错。
 
 ![putty_e3NMfjAPn6](https://user-images.githubusercontent.com/614159/113274411-40bfbf00-9310-11eb-8ff4-eab22159131e.png)
 
@@ -56,7 +55,7 @@ conda install -c pytorch -c conda-forge pytorch python=3.7
 ```bash
 conda create --name torch python=3.7
 conda activate torch
-conda install -c pytorch pytorch 
+conda install -c pytorch pytorch=1.8
 ```
 
 把python版本和pytorch一起指定，使conda更好地确定CUDA版本，不容易装错。
