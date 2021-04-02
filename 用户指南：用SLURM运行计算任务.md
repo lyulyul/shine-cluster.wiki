@@ -76,15 +76,7 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 ## 安装Tensorflow
 截至2021年4月，anaconda上的所有tensorflow版本都不能解析到cudatoolkit 11。另见[Install Tensorflow-gpu 2.4.0 with Cuda 11.0 and CuDnn 8 Using Anaconda](https://medium.com/analytics-vidhya/install-tensorflow-gpu-2-4-0-with-cuda-11-0-and-cudnn-8-using-anaconda-8c6472c9653f)
 
-下面在计算节点上配置`tf`虚拟环境。
-```bash
-conda create --yes --name tf python=3.7
-conda activate tf
-conda install -c anaconda tensorflow-gpu
-```
-
-
-
+为减少折腾，如果你在tatooine，建议你退出，`sit -g -w eureka`进入到eureka计算节点。然后用常规方式安装tensorflow。
 
 ```bash
 # 显示所有作业
