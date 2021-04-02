@@ -74,7 +74,7 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 ```
 
 ## 安装Tensorflow
-
+截至2021年4月，anaconda上的所有tensorflow版本都不能解析到cudatoolkit 11。另见[Install Tensorflow-gpu 2.4.0 with Cuda 11.0 and CuDnn 8 Using Anaconda](https://medium.com/analytics-vidhya/install-tensorflow-gpu-2-4-0-with-cuda-11-0-and-cudnn-8-using-anaconda-8c6472c9653f)
 
 下面在计算节点上配置`tf`虚拟环境。
 ```bash
