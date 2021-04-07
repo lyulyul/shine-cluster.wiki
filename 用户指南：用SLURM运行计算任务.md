@@ -78,6 +78,10 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 
 为减少折腾，如果你在tatooine，建议你退出，`sit -g -w eureka`进入到eureka计算节点。然后用常规方式安装tensorflow。
 
+https://www.reddit.com/r/tensorflow/comments/jbp2sh/tensorflow_with_rtx_3080_extremely_slow/
+
+
+
 ```bash
 # 显示所有作业
 scontrol show job
