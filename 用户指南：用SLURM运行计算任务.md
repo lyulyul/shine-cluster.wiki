@@ -27,7 +27,7 @@ eureka
 ashlyn@aha:~$ squeueF
 
 # 开启交互性bash
-# 你若没有sit，请检查 https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases
+# 你若没有sit，请检查 https://github.com/gqqnbig/mpi-servers/blob/530501d3fe0dfe10db129076c886736f4fdb7e27/login/etc/skel/.bash_aliases
 ashlyn@aha:~$ sit
 # slurm自动选了一个计算节点，发现hostname已经不一样了。
 (base) ashlyn@eureka:~$ hostname
