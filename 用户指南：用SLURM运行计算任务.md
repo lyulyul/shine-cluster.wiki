@@ -78,6 +78,8 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 
 为减少折腾，如果你在tatooine，建议你退出，`sit -g -w eureka`进入到eureka计算节点。然后用常规方式安装tensorflow。
 
+在Tatooine上运行Tensorflow的出错消息是：`tensorflow.python.framework.errors_impl.InternalError: CUDA runtime implicit initialization on GPU:0 failed. Status: device kernel image is invalid`。
+
 https://www.reddit.com/r/tensorflow/comments/jbp2sh/tensorflow_with_rtx_3080_extremely_slow/
 
 
