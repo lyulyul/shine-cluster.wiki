@@ -137,9 +137,8 @@ export TF_CPP_MIN_LOG_LEVEL=2
 
 `./tf.py`一般来说相当于`python tf.py`。
 
-# 高级用法
-
-进入作业环境
+# 进入后台作业
+用sbatch提交作业后，一般只能通过其output文件查看结果。如果想要查看其运行时的状态，可以用`srun --jobid `。
 
 ```bash
 # 提交slurm作业后，记住作业id。
@@ -156,4 +155,4 @@ eureka
 20:27:27 qiqig@eureka:~$ gpustat
 ```
 
-注意，你无法用srun进入另一个srun启动的任务。
+注意，进入后台作业会占用该作业本身申请的CPU。例如一个作业通过sbatch申请了2个CPU来运行，原来它会利用2个CPU，但你用srun进入该作业，则你会夺走一个CPU，作业本身就只能用1个CPU了。
