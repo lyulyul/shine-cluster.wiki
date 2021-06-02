@@ -146,7 +146,7 @@ export TF_CPP_MIN_LOG_LEVEL=2
 Submitted batch job 483
 # 如果作业进入了running state，则你可以用以下命令进入作业环境
 # 你若没有sinteractive，请检查 https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases
-20:27:08 qiqig@aha:~$ sinteractive --jobid 483
+20:27:08 qiqig@aha:~$ srun --jobid 483
 # 这里验证了当前机器为eureka
 20:27:18 qiqig@eureka:~$ hostname
 eureka
