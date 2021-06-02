@@ -90,20 +90,19 @@ scontrol show job
 ```
 
 # 运行一个长期后台作业
-有两种方法编写一个后台作业。法1将后台作业指令与Python代码混合在一起，可能污染了Python的纯洁性。法2将后台作业指令与Bash代码混合在一起，因为我们不那么熟悉Bash，所以可能看起来还好。
+`sbatch`命令接受一个参数，该参数是一个用任意脚本语言编写的程序的文件名。请自行咨询slurm文档查看更准确和规范的描述。
 
-## 法1
-先创建一个python程序，该程序会运行很长时间
+该脚本可以用任意语言，包括[bash](https://www.gnu.org/software/bash/manual/)、[zsh](https://zsh.sourceforge.io/Doc/)、python、perl、awk等等。本文仅演示用bash语言编写sbatch脚本。
+
+为方便辨识，sbatch脚本一般以.slurm结尾，但这不是必须的。
+
+`~/shared/slurm-examples/tf.slurm`是一个实例文件。你如果用vim编写.slurm文件，vim会提示代码写错的地方。
+
 ```bash
-# what is `!#:1`? See https://unix.stackexchange.com/q/236382/77141
-touch test-long-term.py && chmod +x !#:1
-```
-用你喜欢的编辑器打开test-long-term.py，贴入以下代码
-```python
-#! /usr/bin/env python
+#! /usr/bin/bash
 
 # 设置job名称，注意不能有空格
-#SBATCH --job-name=long-term-job-test
+#SBATCH --job-name=tf-on-gpu
 
 # 在一个节点运行
 #SBATCH --nodes=1
@@ -111,90 +110,32 @@ touch test-long-term.py && chmod +x !#:1
 # 把输出重定向到文件，%j表示任务编号。其他写法参见 https://slurm.schedmd.com/sbatch.html 之 filename pattern
 #SBATCH --output=%j.out
 
-# 使用1个GPU、1个CPU。如果你用GPU，请使用--nice，这是为了谦让CPU程序。
+# 使用1个GPU、1个CPU
 #SBATCH --gres=gpu:1
 #SBATCH --nice
 #SBATCH --cpus-per-task=1
-
-# 指定为normal分区
-#SBATCH --partition=normal
 
 # 设置此任务的最长运行时间为7小时56分钟。其他写法参见 https://slurm.schedmd.com/sbatch.html
 ##SBATCH --time=7:55:44
 #SBATCH --time=01:00
 
-import datetime
-import time
-import signal
+# 邮件提醒
+##SBATCH --mail-type=ALL
+##SBATCH --mail-user=your-email@ipm.edu.mo
 
-def handler(signum, frame):
-    print('Signal handler called with signal', signum, flush=True)
-    exit()
-
-
-if __name__ == '__main__':
-    signal.signal(signal.SIGTERM, handler)
-    signal.signal(signal.SIGINT, handler)
-    print('start', flush=True)
-    while True:
-        str = datetime.datetime.fromtimestamp(time.time())
-        time.sleep(1)
-        print(str, flush=True)
-```
-你如果用vim编辑，vim会提示上述代码写错的地方，如图。
-
-![](https://user-images.githubusercontent.com/614159/107931085-ca146f80-6fb6-11eb-8d6a-ef6184d81054.png)
-
-先证明该程序可以正常运行：
-```
-$ ./test-long-term.py
-start
-2021-02-15 17:42:07.012034
-2021-02-15 17:42:08.013271
-2021-02-15 17:42:09.014486
-2021-02-15 17:42:10.015690
-Signal handler called with signal 2
-```
-该程序不会停止，你需要按ctrl-c，程序收到信号后会打印出Signal handler called with signal，然后退出。你也可以尝试用htop或其他方法向其发送TERM信号，查看输出。
-
-下面通过sbatch向slurm提交test-long-term.py这个长期后台作业。
-
-```
-$ sbatch test-long-term.py
-Submitted batch job 366
+source /opt/anaconda3/bin/activate
+conda activate tf
+TF_CPP_MIN_LOG_LEVEL=2
+./tf.py
 ```
 
-在另一个窗口运行`watch -n 1 squeue`，发现job 366运行一分多钟后便退出了，与期望不符。当前目录多出了366.out文件，里面有
+第一行是shebang，指定了该脚本语言需要用bash解释运行。
 
-```
-start
-2021-02-15 17:46:08.321932
-2021-02-15 17:46:09.323193
-...
-2021-02-15 17:47:19.407581
-slurmstepd-localhost: error: *** JOB 366 ON localhost CANCELLED AT 2021-02-15T17:47:21 DUE TO TIME LIMIT ***
-Signal handler called with signal 15
-```
+`#SBATCH `开头的一系列指令是sbatch的参数。本文不列出所有sbatch参数或一个参数的所有用法，读者需阅读slurm文档。
 
-仔细查看test-long-term.py，原来里面限制了运行时长为1分钟，时间到了之后slurm就发出了TERM信号，test-long-term.py收到信号后做了一些收尾工作。
+对于python任务，.slurm文件一般需要`source /opt/anaconda3/bin/activate`和`conda activate`，最后一行一般是运行想要的python程序。
 
-## 法2
-在~/shared，应该已经有了slurm-examples文件夹。
-
-```
-~/shared/slurm-examples$ ls -l
-total 12K
--rw-rw-r-- 1 qiqig qiqig   2 2021-03-03 11:55 data.txt
--rw-rw-r-- 1 qiqig qiqig 625 2021-03-08 11:43 job.slurm
--rwxrwxr-x 1 qiqig qiqig 641 2021-03-03 11:55 ml.py
-```
-
-**若你要运行Tensorflow程序，必须有一个名叫tf的Conda环境，该环境里必须已经安装Tensorflow。若你要运行Pytorch程序，必须有一个名叫torch的Conda环境，该环境里必须已经安装Pytorch。**
-
-
-
-**小结**
-本次演练展示了用sbatch提交python作业的方法。sbatch可以提交任何编程语言的作业，如python、bash、可执行文件等。
+`./tf.py`一般来说相当于`python tf.py`。
 
 # 高级用法
 
