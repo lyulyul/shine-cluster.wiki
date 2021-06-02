@@ -125,7 +125,7 @@ scontrol show job
 
 source /opt/anaconda3/bin/activate
 conda activate tf
-TF_CPP_MIN_LOG_LEVEL=2
+export TF_CPP_MIN_LOG_LEVEL=2
 ./tf.py
 ```
 
