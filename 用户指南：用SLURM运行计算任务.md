@@ -74,7 +74,9 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 ```
 
 ## 安装Tensorflow
-截至2021年4月，anaconda上的所有tensorflow版本都不能解析到cudatoolkit 11。另见[Install Tensorflow-gpu 2.4.0 with Cuda 11.0 and CuDnn 8 Using Anaconda](https://medium.com/analytics-vidhya/install-tensorflow-gpu-2-4-0-with-cuda-11-0-and-cudnn-8-using-anaconda-8c6472c9653f)
+截至2021年4月，anaconda上的所有tensorflow版本都不能解析到cudatoolkit 11。另见[Install Tensorflow-gpu 2.4.0 with Cuda 11.0 and CuDnn 8 Using Anaconda](https://medium.com/analytics-vidhya/install-tensorflow-gpu-2-4-0-with-cuda-11-0-and-cudnn-8-using-anaconda-8c6472c9653f)。
+
+### 不用Tatooine
 
 为减少折腾，如果你在tatooine，建议你退出，`sit -g -w eureka`进入到eureka计算节点。然后用常规方式安装tensorflow。
 
@@ -82,11 +84,17 @@ tensor([0.8444, 0.9193, 0.8549, 0.5437], device='cuda:0')
 
 https://www.reddit.com/r/tensorflow/comments/jbp2sh/tensorflow_with_rtx_3080_extremely_slow/
 
+### 在Tatooine上试试看
+这种方法混用conda和pip，不一定可以成功。如果成功了请把好消息告诉我。
 
+先用conda安装python
+```
+conda install python=3.7
+```
 
-```bash
-# 显示所有作业
-scontrol show job
+再用pip安装tensorflow
+```
+pip install tensorflow-gpu==2.3
 ```
 
 # 运行一个长期后台作业
