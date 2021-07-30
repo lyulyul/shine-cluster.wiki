@@ -1,4 +1,4 @@
-推荐安装[Tamperscript](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo) + [GitHub Table of Contents](https://greasyfork.org/zh-CN/scripts/18344-github-table-of-contents)，然后再浏览本wiki。
+推荐安装([Tamperscript](https://chrome.google.com/webstore/detail/tampermonkey/dhdgffkkebhmkfjojejmpbldmpobfkfo)或[Violentmonkey](https://chrome.google.com/webstore/detail/violentmonkey/jinjaccalgkegednnccohejagnlnfdag)) + [GitHub Table of Contents](https://greasyfork.org/zh-CN/scripts/18344-github-table-of-contents)，然后再浏览本wiki。
 
 https://github.com/Lu-MPI/MPI-Server-Note/wiki 是基于零背景知识的用户文档，提供了更详细的功能说明，以及使用功能的其他方法。Lu's wiki对新手用户更加友好，提供了更高程度的抽象，但可能远离技术细节，对需要钻研或微调的人不利。
 
