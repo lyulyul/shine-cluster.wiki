@@ -104,31 +104,7 @@ pip install tensorflow-gpu==2.3
 
 为方便辨识，sbatch脚本一般以.slurm结尾，但这不是必须的。
 
-`~/shared/slurm-examples/tf.slurm`是一个实例文件。你如果用vim编写.slurm文件，vim会提示代码写错的地方。
-
-```bash
-#! /usr/bin/bash
-
-# 设置job名称，注意不能有空格
-#SBATCH --job-name=tf-on-gpu
-
-# 把输出重定向到文件，%j表示任务编号。其他写法参见 https://slurm.schedmd.com/sbatch.html 之 filename pattern
-##SBATCH --output=%j.out
-
-# 使用1个GPU、1个CPU
-#SBATCH --gres=gpu:1
-#SBATCH --nice
-#SBATCH --cpus-per-task=1
-
-# 邮件提醒
-##SBATCH --mail-type=ALL
-##SBATCH --mail-user=your-email@ipm.edu.mo
-
-source /opt/anaconda3/bin/activate
-conda activate tf
-export TF_CPP_MIN_LOG_LEVEL=2
-./tf.py
-```
+[`~/shared/slurm-examples/tf.slurm`](https://github.com/gqqnbig/mpi-servers/blob/master/slurm-examples/tf.slurm)是一个示例文件。你如果用vim编写.slurm文件，vim会提示代码写错的地方。
 
 第一行是shebang，指定了该脚本语言需要用bash解释运行。
 
