@@ -25,3 +25,10 @@ Google：[run GUI program over ssh on Linux](https://www.google.com/search?q=run
 以下GUI软件在tatooine上提供
 * firefox
 * partitionmanager
+
+
+```bash
+# 允许sudo程序forward X11
+# https://blog.mobatek.net/post/how-to-keep-X11-display-after-su-or-sudo/
+sudo xauth add $(xauth -f ~/.Xauthority list|tail -1)
+```
