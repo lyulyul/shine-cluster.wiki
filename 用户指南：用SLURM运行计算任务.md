@@ -133,3 +133,6 @@ qiqig@eureka:~$ htop
 ```
 
 注意，进入后台作业会占用该作业本身申请的CPU。例如一个作业通过sbatch申请了2个CPU来运行，原来它会利用2个CPU，但你用srun进入该作业，则你会夺走一个CPU，作业本身就只能用1个CPU了。
+
+## 其他的参考源
+[DaV深度学习课程-集群使用说明](https://uvadlc-notebooks.readthedocs.io/en/latest/tutorial_notebooks/tutorial1/Lisa_Cluster.html)
