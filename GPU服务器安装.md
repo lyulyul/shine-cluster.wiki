@@ -2,7 +2,7 @@
 
 # 安装软件
 ```
-sudo apt install -y htop libpam-pwquality
+sudo apt install -y htop git zsh
 
 # 安装GPU驱动
 sudo apt install -y ubuntu-drivers-common
