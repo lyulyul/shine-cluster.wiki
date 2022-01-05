@@ -9,6 +9,9 @@ sudo apt install -y ubuntu-drivers-common
 sudo ubuntu-drivers autoinstall
 sudo reboot
 
+# 监视GPU温度几分钟
+watch nvidia-smi
+
 # check https://www.anaconda.com/products/individual
 wget https://repo.anaconda.com/archive/Anaconda3-2020.11-Linux-x86_64.sh
 chmod +x Anaconda3-2020.11-Linux-x86_64.sh
