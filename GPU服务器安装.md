@@ -12,6 +12,11 @@ sudo reboot
 # 监视GPU温度几分钟
 watch nvidia-smi
 
+# 如果GPU温度超过40C，开始persistent mode，再监视几分钟
+sudo nvidia-smi -pm 1
+watch nvidia-smi
+
+
 # check https://www.anaconda.com/products/individual
 wget https://repo.anaconda.com/archive/Anaconda3-2020.11-Linux-x86_64.sh
 chmod +x Anaconda3-2020.11-Linux-x86_64.sh
