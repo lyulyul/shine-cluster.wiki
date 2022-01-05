@@ -2,7 +2,7 @@
 
 # 安装软件
 ```
-sudo apt install -y htop p7zip-full libpam-pwquality
+sudo apt install -y htop libpam-pwquality
 
 # 安装GPU驱动
 sudo apt install -y ubuntu-drivers-common
