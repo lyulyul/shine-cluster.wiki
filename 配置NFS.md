@@ -29,3 +29,15 @@ https://toroid.org/sudoers-syntax
 sudo mkdir /home/shared
 sudo chmod 755 /home/shared
 ```
+
+## Synology NAS配置
+
+如果client出现以下错误
+
+```
+$ sudo mount -t nfs bespin:/volume2/compute-opt /opt
+$ cd /opt
+cd: permission denied: opt
+```
+
+说明mount成功了，但当前用户没有权限浏览/opt。应检查Synology的Shared Folder，Squash of NFS Permissions may need to be changed to "Map all users to admin".
