@@ -28,7 +28,7 @@ source /opt/anaconda3/bin/activate
 
 测试GPU（tensorflow）
 ```
-conda create --yes -n tf python=3.7
+conda create --yes -n tf
 conda activate tf
 conda install --yes -c anaconda tensorflow-gpu
 ```
