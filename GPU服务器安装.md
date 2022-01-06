@@ -30,38 +30,10 @@ source /opt/anaconda3/bin/activate
 ```
 conda create --yes -n tf
 conda activate tf
-conda install --yes -c anaconda tensorflow-gpu
-```
+conda install --yes -c anaconda tensorflow-gpu>=2.3
 
-把以下代码保存为tf-GPU-test.py
-```python
-import tensorflow as tf
-
-print(f'tensorflow version is {tf.__version__}.')
-print()
-
-print("Number of physical GPUs: ", len(tf.config.experimental.list_physical_devices('GPU')))
-print('If the number is different than expected, check tensorflow log if it has something like "Ignoring visible gpu device. The minimum required count is ..."')
-
-tf.debugging.set_log_device_placement(True)
-devices = tf.config.list_logical_devices('GPU')
-print("Number of logical GPUs: ", len(devices))
-
-for device in devices:
-	with tf.device(device.name):
-		print()
-		print(f'Testing {device.name}')
-		a = tf.constant([[1.0, 2.0, 3.0], [4.0, 5.0, 6.0]])
-		b = tf.constant([[1.0, 2.0], [3.0, 4.0], [5.0, 6.0]])
-
-		c = tf.matmul(a, b)
-		print(c)
-```
-```bash
-TF_CPP_MIN_LOG_LEVEL=2 python tf-GPU-test.py
-# or
-export TF_CPP_MIN_LOG_LEVEL=2
-python tf-GPU-test.py
+cd ~/mpi-servers/slurm-examples
+./tf
 ```
 
 安装GPU资源调度请参见[[单服务器（GPU）资源调度]]。
