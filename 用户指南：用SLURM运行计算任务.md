@@ -124,7 +124,8 @@ pip install tensorflow-gpu==2.3
 qiqig@aha:~$ sbatch ~/mpi-servers/slurm-examples/job.slurm
 Submitted batch job 483
 # 如果作业进入了running state，则你可以用以下命令进入作业环境
-qiqig@aha:~$ srun --jobid 483
+qiqig@aha:~$ srun --jobid 483   
+# will: 如果上述方式失败，请尝试srun --jobid=483 --pty /bin/bash
 # 这里验证了当前机器为eureka
 qiqig@eureka:~$ hostname
 eureka
