@@ -26,13 +26,15 @@ sudo apt -y install libnss-ldapd libpam-ldapd ldap-utils nslcd
 
 [/etc/nsswitch.conf](http://manpages.ubuntu.com/manpages/bionic/man5/nsswitch.conf.5.html)
 ```bash
+# 将 ldap验证 加入 passwd，group
 passwd: compat systemd ldap
 group:  compat systemd ldap
 shadow: compat
 ```
 /etc/pam.d/common-password
 ```bash
-# 注释 line 26, 这里修改的详细原因需要进一步研究
+# 注释 line 26, 有文章称仅需要删除该行的 use_authtok 参数即可
+# 修改的详细原因需要进一步研究
 # password [success=1 user_unknown=ignore default=die] pam_ldap.so try_first_pass
 ```
 /etc/pam.d/common-session
