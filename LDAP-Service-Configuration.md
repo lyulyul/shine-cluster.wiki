@@ -48,7 +48,7 @@ session optional pam_mkhomedir.so skel=/etc/skel umask=077
 ```bash
 # 在该文件中需要填充LDAP Server的验证信息。详细请查阅文档。
 ```
-配置更新之后，请注意需要重新启用 nscd 和 nslcd 服务。
+请注意, NSS 和 nslcd 配置更新之后，需要重新启用 nscd 和 nslcd 服务。
 ```bash
 sudo service nscd restart
 sudo service nslcd restart
