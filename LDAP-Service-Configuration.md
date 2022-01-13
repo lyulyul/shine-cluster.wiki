@@ -61,4 +61,4 @@ Tip: [Difference between systemctl and service commands](https://askubuntu.com/q
 
 重新启动服务之后，就可以进行用户同步的测试了。
 
-另外，进一步调试可以使用 [`ldapsearch`](http://manpages.ubuntu.com/manpages/focal/en/man1/ldapsearch.1.html)，该命令可以对LDAP Server上的用户信息进行搜索。
+另外，进一步调试可以使用 [`ldapsearch`](http://manpages.ubuntu.com/manpages/focal/en/man1/ldapsearch.1.html)，该命令可以对 LDAP Server 上的用户信息进行搜索。
