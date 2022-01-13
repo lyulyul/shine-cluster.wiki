@@ -22,7 +22,7 @@ https://wiki.debian.org/LDAP/NSS
 sudo apt-get update
 sudo apt -y install libnss-ldapd libpam-ldapd ldap-utils nslcd 
 ```
-**Note**: libnss-ldap 与 [libnss-ldapd](https://arthurdejong.org/nss-pam-ldapd/)是不同的包，我们使用的是后者。
+**Note**: libnss-ldap 与 [libnss-ldapd](https://arthurdejong.org/nss-pam-ldapd/) 是不同的包，我们使用的是后者。
 
 安装完成后，我们需要修改以下文件：
 
