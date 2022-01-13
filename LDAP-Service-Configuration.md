@@ -13,8 +13,10 @@ https://wiki.debian.org/LDAP/NSS
 这里我们会获取到认证信息，其中包括了 Base DN 和 Bind DN。该信息配置客户端时需要提供。
 
 ## 配置 LDAP Client
-该配置仅仅实现了基本的功能，其他细节需要参考官方文档，已经查阅到的在下面将会给出。
+该配置仅仅实现了基本的功能，其他细节需要参考官方文档，已经查阅到的文档将以超链接方式在下面给出。
+
 请注意，目前我们的计算节点的操作系统均为 Ubuntu 20.04。
+
 输入以下命令，以获取最新的 OpenLDAP Client 软件，安装时，终端提供交互界面以进行初始配置。
 ```bash
 sudo apt-get update
@@ -33,7 +35,7 @@ shadow: compat
 ```
 /etc/pam.d/common-password
 ```bash
-# 注释 line 26, 有文章称仅需要删除该行的 use_authtok 参数即可
+# 注释 line 26, 有文章称仅需要删除该行的 use_authtok 参数即可，该操作实现了允许本机修改密码
 # 修改的详细原因需要进一步研究
 # password [success=1 user_unknown=ignore default=die] pam_ldap.so try_first_pass
 ```
