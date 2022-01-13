@@ -13,7 +13,8 @@ https://wiki.debian.org/LDAP/NSS
 这里我们会获取到认证信息，其中包括了 Base DN 和 Bind DN。该信息配置客户端时需要提供。
 
 ## 配置 LDAP Client
-请注意，目前我们的计算节点的操作系统均为 Ubuntu 20.04.
+该配置仅仅实现了基本的功能，其他细节需要参考官方文档，已经查阅到的在下面将会给出。
+请注意，目前我们的计算节点的操作系统均为 Ubuntu 20.04。
 输入以下命令，以获取最新的 OpenLDAP Client 软件，安装时，终端提供交互界面以进行初始配置。
 ```bash
 sudo apt-get update
@@ -22,14 +23,36 @@ sudo apt -y install libnss-ldapd libpam-ldapd ldap-utils nslcd
 **Note**: libnss-ldap 与 [libnss-ldapd](https://arthurdejong.org/nss-pam-ldapd/)是不同的包，我们使用的是后者。
 
 安装完成后，我们需要修改以下文件：
-```bash
-/etc/nsswitch.conf 
 
-/etc/pam.d/common-password
-/etc/pam.d/common-session
-/etc/nslcd.conf
+[/etc/nsswitch.conf](http://manpages.ubuntu.com/manpages/bionic/man5/nsswitch.conf.5.html)
+```bash
+passwd: compat systemd ldap
+group:  compat systemd ldap
+shadow: compat
 ```
-5. Update conf. & restart service
-- sudo service nscd restart (TODO: update)
-- sudo service nslcd restart (TODO: update)
-6. CMD [`ldapsearch`](http://manpages.ubuntu.com/manpages/focal/en/man1/ldapsearch.1.html) 
+/etc/pam.d/common-password
+```bash
+# 注释 line 26, 这里修改的详细原因需要进一步研究
+# password [success=1 user_unknown=ignore default=die] pam_ldap.so try_first_pass
+```
+/etc/pam.d/common-session
+```bash
+# 允许用户第一次登陆的时候自动创建新的用户目录
+session optional pam_mkhomedir.so skel=/etc/skel umask=077
+```
+[/etc/nslcd.conf](http://manpages.ubuntu.com/manpages/bionic/man5/nslcd.conf.5.html)
+```bash
+# 在该文件中需要填充LDAP Server的验证信息。详细请查阅文档。
+```
+配置更新之后，请注意需要重新启用 nscd 和 nslcd 服务。
+```bash
+sudo service nscd restart
+sudo service nslcd restart
+# or 
+# 推荐
+systemctl restart nscd
+systemctl restart nslcd
+```
+Tip: [Difference between systemctl and service commands](https://askubuntu.com/questions/903354/difference-between-systemctl-and-service-commands)
+
+6. 进一步调试可以使用 [`ldapsearch`](http://manpages.ubuntu.com/manpages/focal/en/man1/ldapsearch.1.html)，该命令可以对LDAP Server上的用户信息进行搜索。
