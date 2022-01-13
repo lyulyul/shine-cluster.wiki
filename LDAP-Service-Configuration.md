@@ -2,7 +2,7 @@
 https://wiki.debian.org/LDAP/NSS
  
 ## 配置 LDAP Server
-我们使用Synology NAS作为LDAP的服务提供者。
+我们使用 Synology NAS 作为LDAP的服务提供者。
 
 首先，在 Synology NAS 中找到`Package Center`，然后搜索 `LDAP Server`并点击安装。
 
