@@ -30,7 +30,7 @@ source /opt/anaconda3/bin/activate
 ```
 conda create --yes -n tf
 conda activate tf
-conda install --yes -c anaconda tensorflow-gpu>=2.3
+conda install --yes -c anaconda 'tensorflow-gpu>=2.3'
 
 cd ~/mpi-servers/slurm-examples
 ./tf
