@@ -35,6 +35,13 @@ conda install --yes -c anaconda tensorflow-gpu>=2.3
 cd ~/mpi-servers/slurm-examples
 ./tf
 ```
+如果安装了2.2版本的tensorflow-gpu, 也可以测试以下脚本：
+```bash
+import tensorflow as tf
+print(tf.__version__)
+print(tf.config.list_physical_devices("GPU"))
+print(tf.test.is_gpu_available())
+```
 
 安装GPU资源调度请参见[[单服务器（GPU）资源调度]]。
 
