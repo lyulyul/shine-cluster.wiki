@@ -21,7 +21,7 @@ watch nvidia-smi
 wget https://repo.anaconda.com/archive/Anaconda3-2020.11-Linux-x86_64.sh
 chmod +x Anaconda3-2020.11-Linux-x86_64.sh
 ./Anaconda3-2020.11-Linux-x86_64.sh
-# 设置安装路径为 /opt/anaconda3
+# 在安装过程中会提示修改安装路径，设置安装路径为 /opt/anaconda3
 source /opt/anaconda3/bin/activate
 # 添加 source /opt/anaconda3/bin/activate 到 /etc/skel/.bashrc
 ```
