@@ -17,14 +17,14 @@ https://wiki.debian.org/LDAP/NSS
 
 请注意，目前我们的计算节点的操作系统均为 Ubuntu 20.04。
 
-输入以下命令，以获取最新的 OpenLDAP Client 软件，安装时，终端提供交互界面以进行初始配置。
+输入以下命令，以获取最新的 OpenLDAP Client 软件，安装时，终端提供交互界面以进行初始配置（可直接默认设置，之后再进入配置文件设置）。
 ```bash
 sudo apt-get update
 sudo apt -y install libnss-ldapd libpam-ldapd ldap-utils nslcd 
 ```
 **Note**: libnss-ldap 与 [libnss-ldapd](https://arthurdejong.org/nss-pam-ldapd/) 是不同的包，我们使用的是后者。
 
-安装完成后，我们需要修改以下文件：
+安装完成后，我们需要修改以下文件（建议参考已经配置好的coruscant节点）：
 
 [/etc/nsswitch.conf](http://manpages.ubuntu.com/manpages/bionic/man5/nsswitch.conf.5.html)
 ```bash
