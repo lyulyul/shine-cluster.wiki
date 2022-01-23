@@ -23,6 +23,7 @@ sudo apt-get update
 sudo apt -y install libnss-ldapd libpam-ldapd ldap-utils nslcd 
 ```
 **Note**: libnss-ldap 与 [libnss-ldapd](https://arthurdejong.org/nss-pam-ldapd/) 是不同的包，我们使用的是后者。
+另外，我尝试了只安装 libnss-ldapd， 其他的包好像也已经包含在内了。 
 
 安装完成后，我们需要修改以下文件（建议参考已经配置好的coruscant节点）：
 
