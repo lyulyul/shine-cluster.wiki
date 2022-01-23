@@ -41,7 +41,7 @@ shadow: compat
 ```
 /etc/pam.d/common-session
 ```bash
-# 允许用户第一次登陆的时候自动创建新的用户目录
+# 添加此行到文件尾部，允许用户第一次登陆的时候自动创建新的用户目录
 session optional pam_mkhomedir.so skel=/etc/skel umask=077
 ```
 [/etc/nslcd.conf](http://manpages.ubuntu.com/manpages/bionic/man5/nslcd.conf.5.html)
