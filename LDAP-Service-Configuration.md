@@ -34,13 +34,13 @@ passwd: compat systemd ldap
 group:  compat systemd ldap
 shadow: compat
 ```
-/etc/pam.d/common-password
+`/etc/pam.d/common-password`
 ```bash
 # 注释 line 26, 该操作实现了允许本机修改密码
 # 修改的详细原因需要进一步研究
 # password    [success=1 default=ignore]  pam_ldap.so minimum_uid=1000 try_first_pass
 ```
-/etc/pam.d/common-session
+`/etc/pam.d/common-session`
 ```bash
 # 添加此行到文件尾部，允许用户第一次登陆的时候自动创建新的用户目录
 session optional pam_mkhomedir.so skel=/etc/skel umask=077
