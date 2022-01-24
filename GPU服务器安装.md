@@ -44,10 +44,3 @@ print(tf.test.is_gpu_available())
 ```
 
 安装GPU资源调度请参见[[单服务器（GPU）资源调度]]。
-
-查看用户所在组
-```bash
-groups # 查看当前用户所在的用户组
-groups username # 查看username所在的用户组
-```
-
