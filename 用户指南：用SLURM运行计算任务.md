@@ -30,10 +30,15 @@ ashlyn@aha:~$ squeueF
 # 你若没有sit，请检查 https://github.com/gqqnbig/mpi-servers/blob/530501d3fe0dfe10db129076c886736f4fdb7e27/login/etc/skel/.bash_aliases
 ashlyn@aha:~$ sit
 # slurm自动选了一个计算节点，发现hostname已经不一样了。
-(base) ashlyn@eureka:~$ hostname
+ashlyn@eureka:~$ hostname
 eureka
+# conda没有自动启动。运行下面的命令启动conda
+ashlyn@eureka:~$ source /opt/anaconda3/bin/activate
+(base) ashlyn@eureka:~$ 
 ```
-注意命令提示符上的`(base)`，conda自动启动了。如果不想要conda自动启动，请编辑`~/.bashrc`。注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
+如果想要conda自动启动，请把`source /opt/anaconda3/bin/activate`添加到`~/.bashrc`或`~/.zshrc`。
+
+注意conda的package cache和envs directories，它们都指向`~/shared/.conda`。`~/shared`是集群共享目录，比较大。
 
 ## 安装Pytorch
 下面在计算节点上配置pytorch运行环境，并运行。
