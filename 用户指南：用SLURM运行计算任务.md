@@ -1,4 +1,4 @@
-提交GPU任务时，请使用[--nice]((https://slurm.schedmd.com/sbatch.html))，参见下面的示例。请不要提交过多任务，阻塞他人。If you have any concerns, let me know。
+提交GPU任务时，请使用[--nice](https://slurm.schedmd.com/sbatch.html)，参见下面的示例。请不要提交过多任务，阻塞他人。If you have any concerns, let me know。
 
 # 基本检测
 
