@@ -1,4 +1,4 @@
-请先安装[公共配置](https://github.com/gqqnbig/mpi-servers/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85)
+请先安装[公共配置](https://github.com/gqqnbig/shine-cluster/wiki/%E6%9C%8D%E5%8A%A1%E5%99%A8%E5%AE%89%E8%A3%85)
 
 # 安装软件
 ```
@@ -32,7 +32,7 @@ conda create --yes -n tf
 conda activate tf
 conda install --yes -c anaconda 'tensorflow-gpu>=2.3'
 
-cd ~/mpi-servers/slurm-examples
+cd ~/shine-cluster/slurm-examples
 ./tf
 ```
 如果安装了2.2版本的tensorflow-gpu, 也可以测试以下脚本：

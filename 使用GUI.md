@@ -19,7 +19,7 @@ Google：[run GUI program over ssh on Linux](https://www.google.com/search?q=run
 * gvim
 * pcmanfm
 * gpicview
-* virtualbox (See [虚拟机（实验性）](https://github.com/gqqnbig/mpi-servers/wiki/虚拟机（实验性）))
+* virtualbox (See [虚拟机（实验性）](https://github.com/gqqnbig/shine-cluster/wiki/虚拟机（实验性）))
 * partitionmanager
 
 以下GUI软件在tatooine上提供

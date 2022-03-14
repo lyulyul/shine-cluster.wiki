@@ -21,13 +21,13 @@ eureka
 # 配置运行环境
 我们在登录节点登录，但在计算节点计算，登陆节点的环境不会自动复制到计算节点。当提交计算任务时，我们可能需要配置运行环境。
 
-注：**sit**默认使用1个CPU、0个GPU。**sit -g**默认使用2个CPU、1个GPU。若要使用更多资源，请参考[.bash_aliases](https://github.com/gqqnbig/mpi-servers/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases)和Slurm官方文档。
+注：**sit**默认使用1个CPU、0个GPU。**sit -g**默认使用2个CPU、1个GPU。若要使用更多资源，请参考[.bash_aliases](https://github.com/gqqnbig/shine-cluster/blob/99b9770c1516a5fc18ae5a87417533b2fb035f26/login/etc/skel/.bash_aliases)和Slurm官方文档。
 ```bash
 # 先看一下slurm队列情况
 ashlyn@aha:~$ squeueF
 
 # 开启交互性bash
-# 你若没有sit，请检查 https://github.com/gqqnbig/mpi-servers/blob/530501d3fe0dfe10db129076c886736f4fdb7e27/login/etc/skel/.bash_aliases
+# 你若没有sit，请检查 https://github.com/gqqnbig/shine-cluster/blob/530501d3fe0dfe10db129076c886736f4fdb7e27/login/etc/skel/.bash_aliases
 ashlyn@aha:~$ sit
 # slurm自动选了一个计算节点，发现hostname已经不一样了。
 ashlyn@eureka:~$ hostname
@@ -66,7 +66,7 @@ conda install -c pytorch pytorch=1.8
 把python版本和pytorch一起指定，使conda更好地确定CUDA版本，不容易装错。
 
 ```
-# 如果你没有slurm-examples或没有pytorch.py，或pytorch.py缺少输出，请检查 https://github.com/gqqnbig/mpi-servers/tree/migrate/slurm-examples
+# 如果你没有slurm-examples或没有pytorch.py，或pytorch.py缺少输出，请检查 https://github.com/gqqnbig/shine-cluster/tree/migrate/slurm-examples
 $ cd ~/shared/slurm-examples/
 $ ./pytorch.py
 Python version is 3.7.10 | packaged by conda-forge | (default, Feb 19 2021, 16:07:37)
@@ -109,7 +109,7 @@ pip install tensorflow-gpu==2.3
 
 为方便辨识，sbatch脚本一般以.slurm结尾，但这不是必须的。
 
-[`~/shared/slurm-examples/tf.slurm`](https://github.com/gqqnbig/mpi-servers/blob/master/slurm-examples/tf.slurm)是一个示例文件。你如果用vim编写.slurm文件，vim会提示代码写错的地方。
+[`~/shared/slurm-examples/tf.slurm`](https://github.com/gqqnbig/shine-cluster/blob/master/slurm-examples/tf.slurm)是一个示例文件。你如果用vim编写.slurm文件，vim会提示代码写错的地方。
 
 第一行是shebang，指定了该脚本语言需要用bash解释运行。
 
@@ -126,7 +126,7 @@ pip install tensorflow-gpu==2.3
 
 ```bash
 # 提交slurm作业后，记住作业id。
-qiqig@aha:~$ sbatch ~/mpi-servers/slurm-examples/job.slurm
+qiqig@aha:~$ sbatch ~/shine-cluster/slurm-examples/job.slurm
 Submitted batch job 483
 # 如果作业进入了running state，则你可以用以下命令进入作业环境
 qiqig@aha:~$ srun --jobid 483   
