@@ -50,7 +50,7 @@ rootless docker Usage有两种模式With systemd (Highly recommended)和Without 
 2. login with pam_systemd
 3. enable user lingering
 
-我们一开始采用的是方法1（https://github.com/gqqnbig/shine-cluster/issues/116#issuecomment-1094205685），每次进入计算节点用户都要重新创建$XDG_RUNTIME_DIR，否则dockerd-rootless.sh会报错。有时甚至重新创建还是报错。
+我们一开始采用的是方法1（[https://github.com/gqqnbig/shine-cluster/issues/116#issuecomment-1094205685](https://github.com/gqqnbig/shine-cluster/issues/116#issuecomment-1094205685)），每次进入计算节点用户都要重新创建$XDG_RUNTIME_DIR，否则dockerd-rootless.sh会报错。有时甚至重新创建还是报错。
 
 方法2：
 > pam_systemd.so is known to not play nice with Slurm's usage of cgroups. It is
@@ -60,8 +60,10 @@ rootless docker Usage有两种模式With systemd (Highly recommended)和Without 
 https://gitlab.unige.ch/hpc/slurm/-/tree/aa61233bb271fd09774c614b94edc2b71062f538/contribs/pam_slurm_adopt
 https://slurm.schedmd.com/pam_slurm_adopt.html
 
+看起来有点难搞
+
 方法3：
-enable user lingering会令服务器一开机，该用户的用户级sytemd自动启动，即使用户还没有登录。这个模式会加重服务器负担。
+enable user lingering会令服务器一开机，该用户的用户级systemd自动启动，即使用户还没有登录。这个模式会加重服务器负担。
 
 以后如果问题明显，考虑类似 https://github.com/gqqnbig/shine-cluster/blob/migrate/login/lib/systemd/system/free-memory.timer 的自动清理。
 
