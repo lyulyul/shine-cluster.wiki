@@ -7,6 +7,9 @@ https://lu.readthedocs.io/ 是基于零背景知识的用户文档，提供了�
 其他页面是给管理员和需要了解技术细节的人看的。
 
 
+本WIKI反映[migrate分支](https://github.com/gqqnbig/shine-cluster/tree/migrate)和master分支之间的内容。用户发起PR或提交不稳定代码到migrate分支后，可更新本wiki, at his discretion。
+
+
 https://github.com/neurokernel/gpu-cluster-config
 
 
