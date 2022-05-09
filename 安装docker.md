@@ -18,6 +18,11 @@ sudo apt-get install -y dbus-user-session
 sudo systemctl disable --now docker.service docker.socket
 ```
 
+## cgroup and GPU
+add `systemd.unified_cgroup_hierarchy=1`
+sudo update-grub
+
+
 ## 测试
 
 从aha登陆，用sit或srun进入计算节点。
