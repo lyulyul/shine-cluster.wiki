@@ -22,6 +22,10 @@ sudo systemctl disable --now docker.service docker.socket
 add `systemd.unified_cgroup_hierarchy=1`
 sudo update-grub
 
+运行`docker info | grep Cgroup`  Cgroup Version应该是2。
+
+
+
 
 ## 测试
 
