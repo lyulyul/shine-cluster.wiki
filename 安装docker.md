@@ -9,6 +9,22 @@ sudo apt-get install docker-ce docker-ce-cli containerd.io
 
 运行`sudo docker run hello-world`验证
 
+考虑设置log容量上限（ https://medium.com/%E7%A8%8B%E5%BC%8F%E8%A3%A1%E6%9C%89%E8%9F%B2/docker-container-log-%E6%96%87%E4%BB%B6%E9%99%90%E5%88%B6-1ab8559f1308 ），防止一个log文件占用几百GB：
+
+```console
+$ ll -h
+total 183G
+drwx--x--- 4 root root 4.0K Jun 26 12:23 ./
+drwx--x--- 5 root root 4.0K Jun 26 12:10 ../
+-rw-r----- 1 root root 183G Jun 26 12:14 0c0301244ef07e438912fad1aa66884ba3a1cc18af7e030d1a7d23009f3-json.log
+drwx------ 2 root root 4.0K Jun 22 12:46 checkpoints/
+-rw------- 1 root root 2.7K Jun 26 12:23 config.v2.json
+-rw-r--r-- 1 root root 1.7K Jun 26 12:23 hostconfig.json
+drwx--x--- 2 root root 4.0K Jun 22 12:46 mounts/
+```
+
+
+
 ## 准备rootless docker
 
 https://docs.docker.com/engine/security/rootless/
