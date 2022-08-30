@@ -1,7 +1,7 @@
 ## slurm相关工具
 
 ```
-cd /shine-clusters/tools/randomize-gpu
+cd /shine-cluster/tools/randomize-gpu
 git submodule init
 git submodule update
 ```
