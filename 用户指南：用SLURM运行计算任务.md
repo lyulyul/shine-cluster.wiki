@@ -122,15 +122,14 @@ pip install tensorflow-gpu==2.3
 一般在AHA节点提交作业。如果你通过sit或srun命令以交互方式进入了一个计算节点，然后提交后台作业，你相当于先提交了一个交互作业，在交互作业里面分支了一个后台作业，后台作业因此从属于交互作业。交互作业的运行时限为6小时，也容易受网络波动而断开。一旦交互作业断开，其拥有的（运行时限更长的）后台作业也会停止。
 
 # 进入后台作业
-用sbatch提交作业后，一般只能通过其output文件查看结果。如果想要查看其运行时的状态，可以用`srun --jobid `。
+用sbatch提交作业后，一般只能通过其output文件查看结果。如果想要查看其运行时的状态，可以用`srun --jobid=`。
 
 ```bash
 # 提交slurm作业后，记住作业id。
 qiqig@aha:~$ sbatch ~/shine-cluster/slurm-examples/job.slurm
 Submitted batch job 483
 # 如果作业进入了running state，则你可以用以下命令进入作业环境
-qiqig@aha:~$ srun --jobid 483   
-# will: 如果上述方式失败，请尝试srun --jobid=483 --pty /bin/bash
+qiqig@aha:~$ srun --jobid=483 --pty $SHELL
 # 这里验证了当前机器为eureka
 qiqig@eureka:~$ hostname
 eureka
