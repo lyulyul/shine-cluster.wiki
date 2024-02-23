@@ -25,7 +25,7 @@ sudo ipmitool user set password 2 PASSWORD
 
 5.在浏览器上输入IPMI地址,用用户名和密码登录
 
-6.Remote Control -> Power Control -> Power Off Server - Immediate（关机）  ->  Power On Server（开机）
+6.Remote Control -> Power Control -> Power Cycle Server 或者分两步 Power Off Server - Immediate（关机）  ->  Power On Server（开机）
 
 # GPU掉了怎么办？
 
