@@ -23,3 +23,5 @@ sudo ipmitool user list
 Sudo ipmitool user set password 2 PASSWORD
 
 4.BIOS设置IPMI地址
+
+5.在浏览器上输入IPMI地址,用用户名和密码登录
