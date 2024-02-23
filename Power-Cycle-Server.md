@@ -26,3 +26,9 @@ sudo ipmitool user set password 2 PASSWORD
 5.在浏览器上输入IPMI地址,用用户名和密码登录
 
 6.Remote Control -> Power Control -> Power Off Server - Immediate（关机）  ->  Power On Server（开机）
+
+# GPU掉了怎么办？
+
+我们常用的`(sudo) reboot`执行的是warm reboot又叫soft reboot，主板从来没有断电过。reboot不能让GPU RAM中的坏数据清空。
+
+要执行cold reboot（或hard reboot，physical reboot），要在IPMI界面按Power Cycle Server。它是 cold reboot，使GPU彻底断电，所以能恢复使用。
