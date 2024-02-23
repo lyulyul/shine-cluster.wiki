@@ -6,4 +6,4 @@ You can install it at the following URL:
 
 [https://www.supermicro.com/zh_tw/solutions/management-software/ipmi-utilities](https://www.supermicro.com/zh_tw/solutions/management-software/ipmi-utilities)
 
-The IPMI address is the original IP address plus 200. For example, if the IP is 0.0.0.1, then the IPMI control address is 0.0.0.201
+The IPMI address is the original IP address add 200. For example, if the IP is 0.0.0.1, then the IPMI control address is 0.0.0.201
