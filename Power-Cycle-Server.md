@@ -32,3 +32,5 @@ sudo ipmitool user set password 2 PASSWORD
 我们常用的`(sudo) reboot`执行的是warm reboot又叫soft reboot，主板从来没有断电过。reboot不能让GPU RAM中的坏数据清空。
 
 要执行cold reboot（或hard reboot，physical reboot），要在IPMI界面按Power Cycle Server。它是 cold reboot，使GPU彻底断电，所以能恢复使用。
+
+The IMPI address is on a need-to-know basis, per [secure by obscurity](https://en.wikipedia.org/wiki/Security_through_obscurity).
