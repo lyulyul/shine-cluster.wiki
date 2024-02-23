@@ -7,11 +7,19 @@ You can install it at the following URL:
 [https://www.supermicro.com/zh_tw/solutions/management-software/ipmi-utilities](https://www.supermicro.com/zh_tw/solutions/management-software/ipmi-utilities)
 
 The IPMI address is the original IP address add 200. For example, if the IP is 0.0.0.1, then the IPMI control address is 0.0.0.201
+
 1.下载相关控制软件：
+
 https://www.supermicro.com/zh_tw/solutions/management-software/ipmi-utilities （supermicro）
+
 sudo apt install ipmitool
+
 2.查看用户列表
+
 sudo ipmitool user list
+
 3.设置用户密码
+
 Sudo ipmitool user set password 2 PASSWORD
+
 4.BIOS设置IPMI地址
